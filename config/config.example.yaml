@@ -1,0 +1,72 @@
+model:
+  default: deepseek-v4-flash
+  provider: deepseek
+  base_url: https://api.deepseek.com
+  api_key: ${DEEPSEEK_API_KEY}
+  api_mode: chat_completions
+  extra_body:
+    thinking:
+      type: disabled
+toolsets:
+  - kanban
+  - hermes-cli
+agent:
+  max_turns: 150
+  tool_use_enforcement: auto
+  task_completion_guidance: true
+  iteration_budget:
+    max_iterations: 150
+  loop_detection:
+    same_tool_failure_threshold: 3
+    on_threshold: report_blocked
+moa:
+  default_preset: default
+  active_preset: default
+  presets:
+    default:
+      reference_models:
+        - model: deepseek-chat
+          provider: deepseek
+        - model: glm-5.2
+          provider: neuralwatt
+        - model: kimi-k2.6
+          provider: neuralwatt
+        - model: qwen3.5-397b
+          provider: neuralwatt
+      aggregator:
+        provider: minimax
+        model: minimax-m3
+      reference_temperature: 0.6
+      aggregator_temperature: 0.4
+      max_tokens: 4096
+providers:
+  neuralwatt:
+    base_url: https://api.neuralwatt.com/v1
+    api_key: ${OPENAI_API_KEY}
+    api_mode: chat_completions
+    key_env: OPENAI_API_KEY
+    transport: openai_chat
+command_allowlist:
+  - recursive delete
+  - kill hermes/gateway process (self-termination)
+  - script execution via heredoc
+  - shell command via -c/-lc flag
+  - execute_code
+  - script execution via -e/-c flag
+gateway:
+  enabled: false
+onboarding:
+  seen:
+    tool_progress_prompt: true
+    openclaw_residue_cleanup: true
+    busy_input_prompt: true
+_config_version: 32
+custom_providers:
+  - name: neuralwatt
+    base_url: https://api.neuralwatt.com/v1
+    key_env: OPENAI_API_KEY
+    api_mode: chat_completions
+    model: glm-5.2
+    transport: openai_chat
+approvals:
+  destructive_slash_confirm: false

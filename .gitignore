@@ -1,0 +1,27 @@
+# Secrets
+.env
+*.key
+*_API_KEY
+auth.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Hermes
+*.lock
+*.db
+*.pid
+*.json
+!package.json
+
+# Backup files
+*.bak
+*.bak.*
